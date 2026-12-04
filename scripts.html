@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STONIC AI - Script Library</title>
+
+    <style>
+        body {
+            background: #0d1117;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            background: #161b22;
+            padding: 25px;
+            border: 1px solid #30363d;
+            border-radius: 14px;
+        }
+
+        h1 { color: #58a6ff; }
+
+        .script-card {
+            background: #0d1117;
+            border: 1px solid #30363d;
+            padding: 18px;
+            margin: 15px 0;
+            border-radius: 9px;
+        }
+
+        pre {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            line-height: 1.6;
+        }
+
+        input, textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            margin: 10px 0;
+            background: #0d1117;
+            color: white;
+            border: 1px solid #30363d;
+            border-radius: 7px;
+        }
+
+        button, a {
+            display: inline-block;
+            background: #238636;
+            color: white;
+            padding: 11px 17px;
+            border: none;
+            border-radius: 7px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>📚 STONIC AI SCRIPT LIBRARY</h1>
+
+    <h2>Save New Script</h2>
+
+    <form method="POST" action="/scripts">
+        <input type="text" name="title"
+               placeholder="Script Title" required>
+
+        <textarea name="content" rows="10"
+                  placeholder="Paste your Gemini script here..."
+                  required></textarea>
+
+        <button type="submit">💾 Save Script</button>
+    </form>
+
+    <hr>
+
+    <h2>Saved Scripts</h2>
+
+    {% for script in scripts %}
+        <div class="script-card">
+            <h3>{{ script.title }}</h3>
+            <pre>{{ script.content }}</pre>
+            <button type="button"
+                onclick="downloadScript({{ script.id }}, {{ script.title|tojson }}, {{ script.content|tojson }})">
+                ⬇ Download TXT
+            </button>
+        </div>
+    {% else %}
+        <p>No scripts saved yet.</p>
+    {% endfor %}
+
+    <a href="/dashboard">← Dashboard</a>
+
+</div>
+
+<script>
+function downloadScript(id, title, content) {
+    const blob = new Blob([content], {
+        type: "text/plain;charset=utf-8"
+    });
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = title + ".txt";
+    link.click();
+
+    URL.revokeObjectURL(url);
+}
+</script>
+
+</body>
+</html>

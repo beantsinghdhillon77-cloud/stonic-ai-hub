@@ -1,0 +1,46 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Projects | STONIC AI HUB</title>
+<style>
+body{margin:0;background:#0d1117;color:#e6edf3;font-family:Arial;padding:25px}
+h1{color:#58a6ff}
+.box{max-width:750px;margin:auto;background:#161b22;padding:25px;border:1px solid #30363d;border-radius:12px}
+input,textarea{width:100%;box-sizing:border-box;margin:10px 0;padding:13px;background:#0d1117;color:white;border:1px solid #30363d;border-radius:7px}
+textarea{height:90px}
+button{background:#238636;color:white;border:0;padding:12px 20px;border-radius:7px;cursor:pointer}
+.project{background:#0d1117;border:1px solid #30363d;padding:15px;margin-top:15px;border-radius:8px}
+a{color:#58a6ff;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>📁 My Projects</h1>
+<p>Create and manage your personal projects.</p>
+
+<form method="POST">
+<input type="text" name="name" placeholder="Project name" required maxlength="120">
+<textarea name="description" placeholder="Project description"></textarea>
+<button type="submit">+ Create Project</button>
+</form>
+
+<hr style="border-color:#30363d;margin:25px 0">
+<h2>Your Projects</h2>
+
+{% for project in projects %}
+<div class="project">
+<h3>{{ project.name }}</h3>
+<p>{{ project.description }}</p>
+</div>
+{% else %}
+<p>No projects yet. Create your first project!</p>
+{% endfor %}
+
+<p><a href="/dashboard">← Back to Dashboard</a></p>
+</div>
+</body>
+</html>
+```

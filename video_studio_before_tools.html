@@ -1,0 +1,145 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Video Studio | STONIC</title>
+<style>
+body{margin:0;background:#0d1117;color:#e6edf3;font-family:Arial;padding:25px}
+.box{max-width:750px;margin:20px auto;background:#161b22;padding:25px;border:1px solid #30363d;border-radius:12px}
+h1{color:#58a6ff}
+label{display:block;margin-top:18px}
+input,select,textarea{width:100%;box-sizing:border-box;margin-top:8px;padding:13px;background:#0d1117;color:white;border:1px solid #30363d;border-radius:7px}
+textarea{height:120px}
+button{background:#238636;color:white;border:0;padding:13px 22px;border-radius:7px;margin-top:20px}
+.note{color:#8b949e;font-size:13px}
+a{color:#58a6ff;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>🎬 STONIC AI VIDEO STUDIO</h1>
+<p>Create your video idea with AI.</p>
+
+<form method="POST" action="/generate-script">
+<label>Video Topic</label>
+<textarea name="topic" placeholder="Example: History of Punjab in Hindi..." required></textarea>
+
+<label>Video Language</label>
+<select name="language">
+<option>Hindi</option>
+<option>English</option>
+<option>Punjabi</option>
+</select>
+
+<label>Video Duration</label>
+<select name="duration">
+<option value="1">1 Minute</option>
+<option value="2">2 Minutes</option>
+<option value="5">5 Minutes</option>
+<option value="10">10 Minutes</option>
+</select>
+
+<label>Video Style</label>
+<select name="style">
+<option>Realistic</option>
+<option>Educational</option>
+<option>Cartoon</option>
+<option>Documentary</option>
+</select>
+
+<button type="submit">Generate Video Idea</button>
+</form>
+
+<div style="text-align:center; margin:25px 0;">
+
+    <a href="https://gemini.google.com/"
+       target="_blank"
+       rel="noopener noreferrer"
+       style="
+       display:inline-block;
+       background:linear-gradient(90deg,#4285F4,#9B72CB);
+       color:white;
+       padding:15px 28px;
+       border-radius:10px;
+       text-decoration:none;
+       font-weight:bold;
+       font-size:16px;">
+
+       ✨ OPEN GOOGLE GEMINI AI
+
+    </a>
+
+</div>
+
+<p class="note">Video generation engine is not connected yet. This page is the first step.</p>
+<p><a href="/dashboard">← Back to Dashboard</a></p>
+</div>
+
+<div style="text-align:center; margin:20px 0;">
+
+    <button type="button"
+        onclick="copyVideoPrompt()"
+        style="
+        background:#238636;
+        color:white;
+        padding:14px 25px;
+        border:0;
+        border-radius:10px;
+        cursor:pointer;
+        font-weight:bold;">
+
+        📋 COPY VIDEO PROMPT
+    </button>
+
+    <p id="copyStatus"></p>
+</div>
+
+<script>
+function copyVideoPrompt() {
+
+    const topic = document.querySelector('[name="topic"]').value;
+    const language = document.querySelector('[name="language"]').value;
+    const duration = document.querySelector('[name="duration"]').value;
+    const style = document.querySelector('[name="style"]').value;
+
+    if (!topic.trim()) {
+        alert("Please enter a video topic first!");
+        return;
+    }
+
+    const prompt = `
+Create a complete ${style} video.
+
+Topic: ${topic}
+Language: ${language}
+Duration: ${duration} minutes.
+
+Include:
+1. Attractive opening hook.
+2. Complete original script.
+3. Scene-by-scene descriptions.
+4. Voice-over narration.
+5. Visual suggestions for every scene.
+6. Background music suggestions.
+7. Strong ending.
+
+Make the video engaging and informative.
+`;
+
+    navigator.clipboard.writeText(prompt)
+        .then(() => {
+            document.getElementById("copyStatus").innerText =
+                "✅ Video Prompt Copied!";
+        })
+        .catch(() => {
+            document.getElementById("copyStatus").innerText =
+                "Copy failed. Please try again.";
+        });
+}
+
+</script>
+</body>
+</html>
+```

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STONIC AI - Video Result</title>
+
+    <style>
+        body {
+            background: #0d1117;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 40px auto;
+            background: #161b22;
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid #30363d;
+        }
+
+        h1 {
+            color: #58a6ff;
+        }
+
+        .item {
+            background: #0d1117;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        a {
+            display: inline-block;
+            background: #238636;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 7px;
+            margin: 8px 5px 0 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🎬 STONIC AI VIDEO RESULT</h1>
+
+    <p>Your video idea has been received!</p>
+
+    <div class="item">
+        <b>Video Topic:</b>
+        <p>{{ topic }}</p>
+    </div>
+
+    <div class="item">
+        <b>Language:</b>
+        <p>{{ language }}</p>
+    </div>
+
+    <div class="item">
+        <b>Duration:</b>
+        <p>{{ duration }} minute(s)</p>
+    </div>
+
+    <div class="item">
+        <b>Video Style:</b>
+        <p>{{ style }}</p>
+    </div>
+
+    <h3>🚧 Video Generation Engine</h3>
+    <p>Your video brief is ready. Actual AI video generation engine अभी connect नहीं हुआ है।</p>
+
+    <a href="/video-studio">Create Another Video</a>
+    <a href="/dashboard">Dashboard</a>
+
+</div>
+
+</body>
+</html>

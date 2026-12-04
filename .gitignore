@@ -1,0 +1,22 @@
+.env
+venv/
+__pycache__/
+*.pyc
+*.db
+instance/
+videos/
+static/exports/
+static/generated_audio/
+static/generated_subtitles/
+*.mp4
+*.mp3
+backup_modules/
+app_backup.py
+app_before_*.py
+app.py. backup.py
+app.py.py
+app_stonic_tabs_updated.py
+update_video_studio.py**/__pycache__/
+modules/ai/brain_backup.py
+modules/ai/brain_backup_dec2.py
+modules/studio/video_engine_before_*.py

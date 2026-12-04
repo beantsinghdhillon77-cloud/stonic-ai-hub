@@ -1,0 +1,76 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STONIC AI HUB</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0d1117;color:#e6edf3;font-family:Arial,sans-serif}
+header{padding:18px 25px;background:#161b22;border-bottom:1px solid #30363d;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:bold;color:#58a6ff}
+a{color:#58a6ff;text-decoration:none}
+.container{display:flex;min-height:90vh}
+aside{width:220px;padding:25px;background:#161b22;border-right:1px solid #30363d}
+aside a{display:block;padding:13px;color:#c9d1d9}
+main{padding:30px;flex:1}
+h1{margin-top:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin:25px 0}
+.card{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:20px}
+.card h2{color:#58a6ff}
+textarea{width:100%;height:120px;background:#0d1117;color:white;border:1px solid #30363d;border-radius:8px;padding:14px;font-size:15px}
+button{background:#238636;color:white;border:0;border-radius:7px;padding:12px 20px;margin-top:12px}
+.note{color:#8b949e;font-size:13px}
+@media(max-width:650px){.container{display:block}aside{width:100%}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">⚡ STONIC AI HUB</div>
+<a href="/logout">Logout</a>
+</header>
+<div class="container">
+<aside>
+<a href="/dashboard">🏠 Dashboard</a>
+<a href="/chat">🤖 STONIC AI Chat</a>
+<a href="/scripts">📚 Script Library</a>
+<a href="#projects">📁 My Projects</a>
+<a href="#video">🎬 AI Video Studio</a>
+<a href="#agents">🤖 AI Agents</a>
+<a href="#settings">⚙️ Settings</a>
+</aside>
+<main>
+<h1>Welcome, {{ user.username }} 👋</h1>
+<p>Your creative AI workspace.</p>
+
+<div class="cards">
+<div class="card"><h2>10</h2><p>Proposed daily video limit</p></div>
+<div class="card"><h2>5 Min</h2><p>Short video target</p></div>
+<div class="card"><h2>10 Min</h2><p>Long video target</p></div>
+</div>
+
+<section id="video">
+<h2>🎬 AI Video Studio</h2>
+<p>Describe the video you want to create.</p>
+<textarea placeholder="Example: Create a Hindi educational video about space..."></textarea>
+<br>
+<button disabled>AI Video Engine — Coming Soon</button>
+<p class="note">Video generation is not connected yet. These are planned features, not active limits.</p>
+</section>
+
+<div class="cards">
+<div class="card" id="projects">
+<h2>📁 My Projects</h2>
+<p>Your project workspace will appear here.</p>
+</div>
+<div class="card" id="agents">
+<h2>🤖 AI Agent Team</h2>
+<p>Coding, Research and Video agents — coming soon.</p>
+</div>
+</div>
+</main>
+</div>
+</body>
+</html>
+```

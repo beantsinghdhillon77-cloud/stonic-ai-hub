@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STONIC AI HUB | JARVIS Command Center</title>
+<style>
+:root{
+  --bg:#050a12;--panel:#0b1422;--panel2:#0e1b2d;--line:rgba(87,178,255,.24);
+  --blue:#48baff;--cyan:#66f0ff;--silver:#d8e5f2;--muted:#8ea5bd;
+  --green:#54e6ae;--amber:#ffc66d;--shadow:0 0 24px rgba(40,160,255,.09);
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#10253b 0%,#07111e 38%,var(--bg) 78%);color:var(--silver);font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+a{color:inherit;text-decoration:none}
+.topbar{height:72px;padding:0 28px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:rgba(4,10,18,.86);backdrop-filter:blur(12px);position:sticky;top:0;z-index:5}
+.brand{font-size:21px;font-weight:800;letter-spacing:2px;color:#eaf7ff}.brand span{color:var(--cyan);text-shadow:0 0 15px #168dff}
+.top-right{display:flex;align-items:center;gap:18px;color:var(--muted);font-size:13px}.logout{padding:9px 14px;border:1px solid var(--line);border-radius:9px;color:var(--cyan)}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:calc(100vh - 72px)}
+.sidebar{padding:22px 14px;background:rgba(5,12,22,.8);border-right:1px solid var(--line)}
+.nav-label{font-size:10px;letter-spacing:2px;color:#66849f;padding:10px 12px}
+.sidebar a{display:block;padding:12px;border-radius:9px;color:#a9bfd4;font-size:14px;margin:3px 0;border:1px solid transparent}
+.sidebar a:hover,.sidebar a.active{color:#eafaff;background:rgba(48,165,255,.1);border-color:var(--line);box-shadow:inset 3px 0 var(--cyan)}
+main{padding:26px;max-width:1600px;width:100%;margin:auto}
+.welcome{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin-bottom:20px}
+h1{font-size:25px;margin:0 0 7px;color:#f1f8ff;letter-spacing:.3px}.sub{color:var(--muted);font-size:13px;margin:0}
+.clockbox{text-align:right;color:var(--cyan);font-size:20px;font-weight:700}.clockbox small{display:block;color:var(--muted);font-size:11px;font-weight:400;margin-top:4px}
+.status-strip{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.pill{font-size:11px;padding:8px 11px;border:1px solid var(--line);border-radius:30px;background:rgba(10,25,42,.7);color:#b9d4e9}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:7px;box-shadow:0 0 9px var(--green)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.panel{background:linear-gradient(145deg,rgba(15,31,51,.94),rgba(7,16,28,.96));border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:var(--shadow);min-width:0}
+.panel h2{font-size:13px;letter-spacing:1.2px;text-transform:uppercase;color:#b9d8ef;margin:0 0 14px}
+.hero{grid-column:span 8;min-height:350px;display:grid;grid-template-columns:1fr 1fr;align-items:center;overflow:hidden;position:relative}
+.hero:after{content:"";position:absolute;width:340px;height:340px;border:1px solid rgba(65,190,255,.12);border-radius:50%;right:13%;top:10px;box-shadow:0 0 50px rgba(0,153,255,.08),inset 0 0 40px rgba(0,153,255,.05)}
+.avatar-area{display:flex;align-items:center;justify-content:center;min-height:285px;position:relative;z-index:1}
+.avatar{width:210px;height:210px;border-radius:50%;border:1px solid rgba(94,221,255,.6);display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,#1c5d83 0%,#0c2945 42%,#07111e 72%);box-shadow:0 0 25px rgba(58,193,255,.25),inset 0 0 35px rgba(68,203,255,.2);position:relative}
+.avatar:before,.avatar:after{content:"";position:absolute;border:1px solid rgba(95,220,255,.38);border-radius:50%;inset:-13px;animation:spin 14s linear infinite}
+.avatar:after{inset:-25px;border-style:dashed;animation-direction:reverse;animation-duration:24s}
+.face{font-size:76px;filter:drop-shadow(0 0 15px #4acbff);color:#d9f7ff}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-copy{position:relative;z-index:1;padding:10px 18px 10px 0}
+.eyebrow{font-size:10px;letter-spacing:3px;color:var(--cyan);margin-bottom:10px}
+.hero-copy h2{font-size:24px;text-transform:none;letter-spacing:0;color:#f1f9ff;margin:0 0 9px}
+.hero-copy p{font-size:13px;color:var(--muted);line-height:1.6}
+.action-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
+.btn{display:inline-block;border:1px solid rgba(88,203,255,.45);border-radius:8px;padding:10px 13px;color:#dff8ff;background:rgba(31,133,196,.14);font-size:12px}
+.btn.primary{background:linear-gradient(90deg,#087fbd,#1556a5);border-color:#3acbff}
+.voice{grid-column:span 4;min-height:350px}
+.voice-state{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px}
+.wave{height:100px;display:flex;align-items:center;justify-content:center;gap:5px;margin:18px 0;border-radius:10px;background:rgba(30,123,176,.08);border:1px solid rgba(72,186,255,.12)}
+.wave i{display:block;width:4px;height:18px;background:linear-gradient(var(--cyan),var(--blue));border-radius:5px;animation:wave 1s ease-in-out infinite alternate}
+.wave i:nth-child(3n){animation-delay:.2s}.wave i:nth-child(2n){animation-delay:.4s}.wave i:nth-child(4n){animation-delay:.1s}
+@keyframes wave{to{height:65px;opacity:.55}}
+.voice-actions{display:flex;gap:8px}.voice-actions .btn{flex:1;text-align:center}
+.metric{grid-column:span 3}.metric .value{font-size:25px;font-weight:700;color:#effaff}.metric .hint{font-size:11px;color:var(--muted);margin-top:7px}
+.metric .bar{height:5px;background:#162c41;border-radius:8px;margin-top:13px;overflow:hidden}.metric .bar span{display:block;height:100%;width:68%;background:linear-gradient(90deg,#1689cf,var(--cyan));border-radius:8px}
+.half{grid-column:span 6}.third{grid-column:span 4}
+.feature-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.feature{padding:13px;border:1px solid rgba(91,178,236,.16);border-radius:10px;background:rgba(5,15,27,.48)}
+.feature strong{display:block;color:#dff5ff;font-size:13px;margin-bottom:5px}.feature small{color:var(--muted);font-size:11px}
+.feature .symbol{color:var(--cyan);font-size:18px;float:right}
+.history-item{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid rgba(91,178,236,.13);font-size:12px;color:#c4d8e8}
+.history-item:last-child{border:0}.history-item small{color:var(--muted)}
+.security-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(91,178,236,.13);font-size:12px;color:#bfd2e2}
+.security-row:last-child{border:0}.ok{color:var(--green)}.pending{color:var(--amber)}
+.note{font-size:11px;line-height:1.5;color:#829bb3;margin-top:12px}
+footer{text-align:center;color:#57728c;font-size:10px;padding:24px}
+@media(max-width:1050px){.hero,.voice{grid-column:span 12}.metric{grid-column:span 6}.third{grid-column:span 6}}
+@media(max-width:680px){.layout{display:block}.sidebar{border-right:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(2,1fr);padding:10px}.nav-label{grid-column:1/-1}.sidebar a{padding:9px;font-size:12px}.topbar{padding:0 15px}.top-right #topDate{display:none}main{padding:16px}.welcome{align-items:flex-start;flex-direction:column}.clockbox{text-align:left}.hero{grid-template-columns:1fr}.hero-copy{text-align:center;padding:0 8px 10px}.hero-copy .action-row{justify-content:center}.avatar-area{min-height:245px}.metric,.half,.third{grid-column:span 12}.feature-list{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">⚡ STONIC <span>AI HUB</span></div>
+  <div class="top-right"><span id="topDate">JARVIS COMMAND CENTER</span><a class="logout" href="/logout">Logout ↗</a></div>
+</header>
+<div class="layout">
+<aside class="sidebar">
+  <div class="nav-label">COMMAND MENU</div>
+  <a class="active" href="/dashboard">⌂ &nbsp; Dashboard</a>
+  <a href="/chat">◈ &nbsp; STONIC AI Chat</a>
+  <a href="/scripts">▤ &nbsp; Script Library</a>
+  <a href="#projects">▦ &nbsp; My Projects</a>
+  <a href="/video-studio">▷ &nbsp; AI Video Studio</a>
+  <a href="/agents">⬡ &nbsp; AI Agents</a>
+  <a href="#image-studio">▧ &nbsp; Image Studio</a>
+  <div class="nav-label">SYSTEM</div>
+  <a href="#voice">◖ &nbsp; Voice Control</a>
+  <a href="#security">⬡ &nbsp; Security Panel</a>
+  <a href="#settings">⚙ &nbsp; Settings</a>
+</aside>
+<main>
+  <div class="welcome">
+    <div><h1>Welcome, {{ user.username }} 👋</h1><p class="sub">Your personal AI command center is standing by.</p></div>
+    <div class="clockbox"><span id="clock">--:--:--</span><small id="date">Loading date…</small></div>
+  </div>
+  <div class="status-strip">
+    <div class="pill"><span class="dot"></span>Dashboard Online</div>
+    <div class="pill">◈ JARVIS Core: UI Ready</div>
+    <div class="pill">⌁ Secure Session: Login Required</div>
+  </div>
+
+  <div class="grid">
+    <section class="panel hero">
+      <div class="avatar-area"><div class="avatar"><div class="face">◉</div></div></div>
+      <div class="hero-copy">
+        <div class="eyebrow">STONIC INTELLIGENCE SYSTEM</div>
+        <h2>JARVIS Assistant</h2>
+        <p>Good day, Sir. Your command interface is ready. Choose a module or open the AI chat to begin.</p>
+        <div class="action-row"><a class="btn primary" href="/chat">Open AI Chat</a><a class="btn" href="#voice">Voice Panel</a></div>
+      </div>
+    </section>
+
+    <section class="panel voice" id="voice">
+      <h2>◖ Voice Interface</h2>
+      <div class="voice-state"><span>VOICE VISUALIZER</span><span class="pending">Standby · Not connected</span></div>
+      <div class="wave" aria-label="Decorative animated voice waveform">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <div class="voice-actions"><a class="btn primary" href="/chat">Speak / Chat</a><a class="btn" href="#settings">Voice Settings</a></div>
+      <p class="note">Wave animation is visual only. Microphone and speech output are not connected to this dashboard yet.</p>
+    </section>
+    <section class="panel metric">
+      <h2>◈ AI Brain Status</h2><div class="value">READY</div><div class="hint">Dashboard interface loaded</div><div class="bar"><span style="width:100%"></span></div>
+    </section>
+<section class="panel metric">
+  <h2>⚡ Groq AI Connection</h2>
+  <div class="value" id="groq-status">Checking...</div>
+  <div class="hint" id="groq-message">Checking API connection</div>
+  <div class="bar">
+    <span id="groq-bar" style="width:0%"></span>
+  </div>
+</section>
+    <section class="panel metric">
+      <h2>⌁ System Status</h2><div class="value">ONLINE</div><div class="hint">Local web session active</div><div class="bar"><span style="width:100%"></span></div>
+    </section>
+ <section class="panel metric">
+  <h2>CPU Monitor</h2>
+  <div class="value" id="cpu-value">Loading...</div>
+  <div class="hint">Live Processor Usage</div>
+  <div class="bar">
+    <span id="cpu-bar" style="width:0%"></span>
+  </div>
+</section>
+
+<section class="panel metric">
+  <h2>RAM Monitor</h2>
+  <div class="value" id="ram-value">Loading...</div>
+  <div class="hint" id="ram-hint">Live Memory Usage</div>
+  <div class="bar">
+    <span id="ram-bar" style="width:0%"></span>
+  </div>
+</section>
+
+    <section class="panel half" id="agents">
+      <h2>⬡ AI Modules & Agent Team</h2>
+      <div class="feature-list">
+        <a class="feature" href="/chat"><span class="symbol">◈</span><strong>AI Chat</strong><small>Open assistant conversation</small></a>
+        <a class="feature" href="/agents"><span class="symbol">⌘</span><strong>AI Agents</strong><small>Agent team · 6 Agents Ready</small></a>
+        <a class="feature" href="#image-studio"><span class="symbol">▧</span><strong>Image Studio</strong><small>Image tools · Coming soon</small></a>
+        <a class="feature" href="/video-studio"><span class="symbol">▷</span><strong>Video Studio</strong><small>Open video workspace</small></a>
+      </div>
+    </section>
+
+    <section class="panel half" id="projects">
+      <h2>▦ Projects & Script Library</h2>
+      <div class="feature-list">
+        <a class="feature" href="#projects"><span class="symbol">▦</span><strong>My Projects</strong><small>Project area · Coming soon</small></a>
+        <a class="feature" href="/scripts"><span class="symbol">▤</span><strong>Script Library</strong><small>View saved scripts</small></a>
+      </div>
+      <p class="note">Your project and script pages remain separate from this dashboard.</p>
+    </section>
+
+    <section class="panel third">
+      <h2>◷ Recent Chat History</h2>
+      <div class="history-item"><span>Open STONIC AI Chat</span><a href="/chat">Open ↗</a></div>
+      <div class="history-item"><span>Saved Scripts</span><a href="/scripts">View ↗</a></div>
+      <div class="history-item"><span>Video Studio</span><a href="/video-studio">Open ↗</a></div>
+      <p class="note">This is a quick-access list, not a stored conversation history feed.</p>
+    </section>
+
+    <section class="panel third" id="security">
+      <h2>⬡ Security Panel</h2>
+      <div class="security-row"><span>Login protection</span><span class="ok">● Active</span></div>
+      <div class="security-row"><span>Session</span><span class="ok">● Authenticated</span></div>
+      <div class="security-row"><span>2-step verification</span><span class="pending">Not configured</span></div>
+      <p class="note">Security indicators show the current app setup; they are not a full security audit.</p>
+    </section>
+
+    <section class="panel third" id="settings">
+      <h2>⚙ Settings & System Time</h2>
+      <div class="security-row"><span>Interface theme</span><span>Premium Dark</span></div>
+      <div class="security-row"><span>Accent</span><span style="color:var(--cyan)">Blue / Cyan</span></div>
+      <div class="security-row"><span>Local time</span><span id="smallTime">--:--</span></div>
+      <p class="note">Display preferences are visual only for now.</p>
+    </section>
+  </div>
+  <footer>STONIC AI HUB · PREMIUM JARVIS INTERFACE · LOCAL DASHBOARD</footer>
+</main>
+</div>
+<script>
+function updateClock(){
+  const now=new Date();
+  document.getElementById('clock').textContent=now.toLocaleTimeString();
+  document.getElementById('date').textContent=now.toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  document.getElementById('smallTime').textContent=now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+  document.getElementById('topDate').textContent=now.toLocaleDateString();
+}
+updateClock();setInterval(updateClock,1000);
+
+async function updateSystemStats() {
+  try {
+    const response = await fetch("/system-stats");
+
+    if (!response.ok) {
+      throw new Error("System stats unavailable");
+    }
+
+    const data = await response.json();
+
+    document.getElementById("cpu-value").textContent =
+      data.cpu.toFixed(1) + "%";
+
+    document.getElementById("cpu-bar").style.width =
+      data.cpu + "%";
+
+    document.getElementById("ram-value").textContent =
+      data.ram.toFixed(1) + "%";
+
+    document.getElementById("ram-hint").textContent =
+      data.ram_used + " GB / " + data.ram_total + " GB";
+
+    document.getElementById("ram-bar").style.width =
+      data.ram + "%";
+
+  } catch (error) {
+    document.getElementById("cpu-value").textContent = "Offline";
+    document.getElementById("ram-value").textContent = "Offline";
+  }
+}
+
+updateSystemStats();
+setInterval(updateSystemStats, 5000);
+async function updateGroqStatus() {
+  try {
+    const response = await fetch("/ai-status");
+
+    if (!response.ok) {
+      throw new Error("Status unavailable");
+    }
+
+    const data = await response.json();
+
+    document.getElementById("groq-status").textContent =
+      data.connected ? "CONNECTED" : "OFFLINE";
+
+    document.getElementById("groq-message").textContent =
+      data.message;
+
+    document.getElementById("groq-bar").style.width =
+      data.connected ? "100%" : "0%";
+
+  } catch (error) {
+    document.getElementById("groq-status").textContent = "OFFLINE";
+    document.getElementById("groq-message").textContent =
+      "Connection unavailable";
+    document.getElementById("groq-bar").style.width = "0%";
+  }
+}
+
+updateGroqStatus();
+setInterval(updateGroqStatus, 30000);
+</script>
+</body>
+</html>

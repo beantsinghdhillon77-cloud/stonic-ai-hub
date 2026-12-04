@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STONIC AI HUB - Multi Brain</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:24px;background:#06111f;color:#eaf6ff;
+ font-family:Arial,sans-serif
+}
+.chat-box{
+ max-width:900px;margin:25px auto;padding:28px;
+ background:#101e30;border:1px solid #205477;
+ border-radius:20px;box-shadow:0 0 35px #00bfff20
+}
+h1{color:#42d5ff;margin-bottom:5px}
+.subtitle{color:#9bb8ce}
+.panel{
+ margin:18px 0;padding:17px;background:#0a1928;
+ border:1px solid #1b4560;border-radius:12px
+}
+.status{color:#5deaff;font-weight:bold}
+label{display:block;margin:14px 0 8px;color:#9edfff}
+select,textarea{
+ width:100%;padding:13px;background:#071522;color:white;
+ border:1px solid #24516d;border-radius:9px;font-size:15px
+}
+textarea{min-height:130px;resize:vertical}
+button{
+ padding:14px 25px;margin-top:15px;width:100%;
+ background:linear-gradient(90deg,#087eae,#00b9d9);
+ color:white;border:0;border-radius:9px;
+ font-size:16px;font-weight:bold;cursor:pointer
+}
+.response{
+ margin-top:25px;padding:20px;background:#091927;
+ border:1px solid #176080;border-radius:12px;
+ white-space:pre-wrap;overflow-wrap:anywhere
+}
+.small{font-size:13px;color:#91aabd}
+a{color:#48d9ff}
+</style>
+</head>
+<body>
+<div class="chat-box">
+
+<h1>⚡ STONIC AI HUB</h1>
+<p class="subtitle">Advanced Multi-Brain Intelligent Assistant</p>
+
+<div class="panel">
+ <div class="status">● STONIC AI SYSTEM</div>
+ <p class="small">Mode: {{ current_mode|default('Automatic') }}</p>
+ <p class="small">Provider: {{ current_provider|default('Groq') }}</p>
+ <p class="small">Status: {{ ai_status|default('Ready') }}</p>
+</div>
+
+<form method="POST">
+
+<label>1. Select AI Mode</label>
+<select name="mode" id="mode" onchange="updateProvider()">
+ <option value="auto" {% if current_mode == 'auto' %}selected{% endif %}>
+ Automatic — Stonic Selects AI
+ </option>
+ <option value="manual" {% if current_mode == 'manual' %}selected{% endif %}>
+ Manual — Choose Provider
+ </option>
+ <option value="offline" {% if current_mode == 'offline' %}selected{% endif %}>
+ Offline — Local Fallback
+ </option>
+</select>
+
+<label>2. Select AI Provider</label>
+<select name="provider" id="provider">
+ <option value="groq" {% if current_provider == 'groq' %}selected{% endif %}>
+ Groq — GPT-OSS-20B
+ </option>
+ <option value="openrouter" {% if current_provider == 'openrouter' %}selected{% endif %}>
+ OpenRouter — Online AI
+ </option>
+</select>
+
+<p class="small" id="modeInfo">
+Automatic mode में Stonic उपलब्ध Online AI चुनने की कोशिश करेगा।
+</p>
+
+<label>3. Your Message</label>
+<textarea name="message" placeholder="नमस्ते सर! STONIC AI से कुछ भी पूछिए..." required>{{ user_message or "" }}</textarea>
+
+<button type="submit">⚡ Send to STONIC AI</button>
+</form>
+
+{% if bot_response %}
+<div class="response">
+<strong>🤖 STONIC AI RESPONSE</strong>
+<p>{{ bot_response }}</p>
+</div>
+{% endif %}
+
+<div class="panel">
+ <strong>🧠 MULTI-BRAIN FEATURES</strong>
+ <p class="small">✓ Automatic AI Selection</p>
+ <p class="small">✓ Manual Provider Selection</p>
+ <p class="small">✓ Groq AI</p>
+ <p class="small">✓ OpenRouter AI (API setup required)</p>
+ <p class="small">✓ Offline Fallback</p>
+ <p class="small">✓ AI Status Display</p>
+</div>
+
+<a href="/dashboard">← Back to Dashboard</a>
+</div>
+
+<script>
+function updateProvider(){
+ const mode=document.getElementById("mode").value;
+ const provider=document.getElementById("provider");
+ const info=document.getElementById("modeInfo");
+
+ provider.disabled=(mode!=="manual");
+
+ if(mode==="auto"){
+  info.textContent="Automatic mode: Stonic उपलब्ध Online AI चुनने की कोशिश करेगा।";
+ }else if(mode==="manual"){
+  info.textContent="Manual mode: आप Groq या OpenRouter चुन सकते हैं।";
+ }else{
+  info.textContent="Offline mode: Local fallback response इस्तेमाल होगा।";
+ }
+}
+updateProvider();
+</script>
+</body>
+</html>
